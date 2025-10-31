@@ -1,0 +1,78 @@
+<div class="card">
+    <div class="card-header">
+        sign up
+    </div>
+    <div class="card-body">
+        <form [formGroup] = "userForm">
+            <div class="form-group row mb-2">
+                <label for="firstName" class="col-md-2 form-label">Full Name</label>
+                <div class="col-md-8">
+                    <input type="text" name="fullName" class="form-control" id="fullName" placeholder="full name required"
+                    formControlName="fullName" [ngClass]="{'is-invalid': (fullName?.touched || fullName?.dirty) 
+                    && fullName?.invalid}">
+                    <div class="invalid-feedback">
+                        @if (fullName?.errors?.['required']) {
+                            <div>Full name is required</div>
+                        }
+                        @if (fullName?.errors?.['minlength']) {
+                            <div>the minimum length is 5</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group row mb-2">
+                <label for="email" class="col-md-2 col-form-label">Email</label>
+                <div class="col-md-8">
+                    <input type="email" name="email" id="email" placeholder="email required" class="form-control"
+                    formControlName="email" [ngClass]="{'is-invalid': (email?.touched || email?.dirty) && email?.invalid}">
+                    <div class="invalid-feedback">
+                        @if(email?.errors?.['required']){
+                            <div>email is required</div>
+                        }
+                        @if (email?.errors?.['email']) {
+                            <div>enter email correctly</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group row mb-2">
+                <label for="phoneNumber" class="col-md-2 col-form-label">Phone Number</label>
+                <div class="col-md-8">
+                    <input type="tel" name="phoneNumber" class="form-control" id="phoneNumber" placeholder="phone number is required"
+                    formControlName="phoneNumber" [ngClass]="{'is-invalid': (phoneNumber?.touched || phoneNumber?.dirty) && phoneNumber?.invalid}">
+                    <div class="invalid-feedback">
+                        @if (phoneNumber?.errors?.['required']) {
+                            <div>Phone Number is Required</div>
+                        }
+                        @if (phoneNumber?.errors?.['pattern']) {
+                            <div>write the pattern correctly</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group row mb-2">
+                <label for="password" class="col-md-2 col-form-label">Password</label>
+                <div class="col-md-8">
+                    <input type="password" name="password" class="form-control" id="password" placeholder="password is required"
+                    formControlName="password" [ngClass]="{'is-invalid': (password?.touched || password?.dirty) && password?.invalid}">
+                    <div class="invalid-feedback">
+                        @if (password?.errors?.['required']) {
+                            <div>Password is Required</div>
+                        }
+                        @if (password?.errors?.['minlength']) {
+                            <div>password must be more than 6</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <br><br>
+
+            <button class="btn btn-primary" (click)="loginFunc()" [disabled]="userLog">login</button>
+<button class="btn btn-danger" (click)="logoutFunc()" [disabled]="!userLog">logout</button>
+        </form>
+    </div>
+</div>
